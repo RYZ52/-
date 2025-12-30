@@ -1,0 +1,113 @@
+<navigation-bar title="物资入库登记" showBack="{{true}}"></navigation-bar>
+
+<view class="container" style="padding-top: {{navBarHeight}}px;">
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">物资名称</text>
+      <input class="input" 
+             type="text" 
+             placeholder="如：工业锂电池组"
+             value="{{form.material_name}}"
+             data-field="material_name"
+             bindinput="onInput" />
+    </view>
+
+    <view class="form-row">
+      <view class="form-item">
+        <text class="label">规格型号</text>
+        <input class="input" 
+               type="text" 
+               placeholder="48V / 60Ah"
+               value="{{form.specification}}"
+               data-field="specification"
+               bindinput="onInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">数量</text>
+        <input class="input" 
+               type="number" 
+               placeholder="120"
+               value="{{form.quantity}}"
+               data-field="quantity"
+               bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="form-row">
+      <view class="form-item">
+        <text class="label">单位</text>
+        <picker mode="selector" 
+                range="{{units}}" 
+                value="{{units.indexOf(form.unit)}}"
+                bindchange="onUnitChange">
+          <view class="picker">{{form.unit}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">入库时间</text>
+        <picker mode="date" 
+                value="{{form.entry_date}}"
+                bindchange="onDateChange">
+          <view class="picker">{{form.entry_date || '请选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">入库时间（时:分）</text>
+        <picker mode="time" 
+                value="{{form.entry_time_only}}"
+                bindchange="onTimeOnlyChange">
+          <view class="picker">{{form.entry_time_only || '请选择时间'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">供应商</text>
+      <input class="input" 
+             type="text" 
+             placeholder="请输入供应商名称"
+             value="{{form.supplier}}"
+             data-field="supplier"
+             bindinput="onInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">存放位置</text>
+      <input class="input" 
+             type="text" 
+             placeholder="如：南区 A-03 货架"
+             value="{{form.location}}"
+             data-field="location"
+             bindinput="onInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">采购价格（¥）</text>
+      <input class="input" 
+             type="digit" 
+             placeholder="1530.00"
+             value="{{form.price}}"
+             data-field="price"
+             bindinput="onInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">附件上传</text>
+      <view class="upload-area" bindtap="onUploadFile">
+        <text class="upload-text">点击上传物资图片/采购单据</text>
+      </view>
+      <view class="attachment-list" wx:if="{{form.attachments.length > 0}}">
+        <image wx:for="{{form.attachments}}" 
+               wx:key="index" 
+               src="{{item}}" 
+               class="attachment-image" />
+      </view>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <button class="btn cancel" bindtap="onCancel">取消</button>
+    <button class="btn submit" bindtap="onSubmit" loading="{{loading}}">提交入库</button>
+  </view>
+</view>
+

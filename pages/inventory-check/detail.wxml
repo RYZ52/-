@@ -1,0 +1,98 @@
+<!-- 盘点详情页面 -->
+<navigation-bar title="盘点详情" showBack="{{true}}"></navigation-bar>
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <view class="detail-container" wx:if="{{!loading && detail}}">
+    <!-- 头部信息 -->
+    <view class="detail-header">
+      <view class="header-section">
+        <text class="title">{{detail.warehouse_name || (detail.warehouse && detail.warehouse.name) || '未知仓库'}}</text>
+        <view class="status-badge status-{{detail.status}}">
+          <text>{{status_text}}</text>
+        </view>
+      </view>
+      <view class="info-section">
+        <text class="info-item">创建时间：{{detail.created_at || '未知'}}</text>
+        <text class="info-item">创建人：{{detail.created_by || '未知'}}</text>
+        <text class="info-item" wx:if="{{detail.submitted_at}}">提交时间：{{detail.submitted_at}}</text>
+        <text class="info-item" wx:if="{{detail.approved_at}}">审核时间：{{detail.approved_at}}</text>
+      </view>
+    </view>
+
+    <!-- 统计信息 -->
+    <view class="statistics-section">
+      <text class="section-title">盘点统计</text>
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="stat-value">{{detail.items_count || 0}}</text>
+          <text class="stat-label">盘点总数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{detail.normal_count || 0}}</text>
+          <text class="stat-label">数量正常</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{detail.diff_count || 0}}</text>
+          <text class="stat-label">数量差异</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{detail.total_diff || 0}}</text>
+          <text class="stat-label">总差异量</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 盘点项列表 -->
+    <view class="items-section">
+      <text class="section-title">盘点明细</text>
+      
+      <!-- 空状态 -->
+      <view class="empty" wx:if="{{!detail.items || detail.items.length === 0}}">
+        <text class="empty-text">暂无盘点明细</text>
+      </view>
+      
+      <!-- 列表 -->
+      <view class="items-list" wx:if="{{detail.items && detail.items.length > 0}}">
+        <view class="item-card" wx:for="{{detail.items}}" wx:key="id">
+          <view class="item-header">
+            <text class="item-name">{{item.product_name}}</text>
+            <text class="item-spec">{{item.specification || '无规格'}}</text>
+          </view>
+          <view class="item-body">
+            <view class="item-info">
+              <text class="label">系统库存：</text>
+              <text class="value">{{item.stock_qty}}</text>
+            </view>
+            <view class="item-info">
+              <text class="label">盘点数量：</text>
+              <text class="value {{item.qty_diff !== 0 ? 'diff-value' : ''}}">{{item.check_qty}}</text>
+            </view>
+            <view class="item-info" wx:if="{{item.qty_diff !== 0}}">
+              <text class="label">差异：</text>
+              <text class="value diff-value">{{item.qty_diff > 0 ? '+' : ''}}{{item.qty_diff}}</text>
+            </view>
+          </view>
+          <view class="item-footer" wx:if="{{item.remark}}">
+            <text class="remark-label">备注：</text>
+            <text class="remark-text">{{item.remark}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="actions-section" wx:if="{{canSubmit || canApprove}}">
+      <button class="btn-primary" wx:if="{{canSubmit}}" bindtap="submitCheck" loading="{{submitting}}">
+        提交审核
+      </button>
+      <button class="btn-success" wx:if="{{canApprove}}" bindtap="approveCheck" loading="{{approving}}">
+        审核通过
+      </button>
+    </view>
+  </view>
+</view>

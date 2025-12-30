@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仓库登记 · 记录管理</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-omM1m9P0hJv3Qg8i0qPfFY6g6gW6yxJ7XJzBkYOPxfN3C4kbTzV8oPZ0wWk8WAoyJFgbc5oTYEe1wdZ5seEW0g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#007AFF'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+      background: #f4f7fb;
+    }
+
+    .device-shadow {
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.16);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6">
+  <div class="w-[393px] h-[852px] bg-white rounded-[28px] device-shadow overflow-hidden border border-gray-200">
+    <div class="bg-white sticky top-0 z-20">
+      <div class="h-6 px-4 flex items-center justify-between text-[12px] text-gray-700">
+        <span>9:41</span>
+        <div class="flex items-center space-x-1 text-gray-500">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-three-quarters"></i>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-gray-400">记录管理</p>
+          <h1 class="text-xl font-semibold text-gray-900">入/出库 & 盘点记录</h1>
+        </div>
+        <button class="px-3 py-2 rounded-2xl bg-brand/10 text-brand text-sm font-medium flex items-center space-x-2">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>导出报表</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="h-full overflow-y-auto px-6 pb-6">
+      <div class="mt-4 flex space-x-2 text-sm">
+        <button data-tab="in" class="tab px-4 py-2 rounded-full bg-brand text-white font-medium">入库</button>
+        <button data-tab="out" class="tab px-4 py-2 rounded-full bg-gray-100 text-gray-600">出库</button>
+        <button data-tab="check" class="tab px-4 py-2 rounded-full bg-gray-100 text-gray-600">盘点</button>
+      </div>
+
+      <div class="mt-4 bg-white border border-gray-100 rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center space-x-3">
+          <div class="px-3 py-2 rounded-2xl bg-gray-50 flex items-center text-sm text-gray-600">
+            <i class="fa-regular fa-calendar text-brand mr-2"></i>
+            2025/11/01 - 2025/11/27
+          </div>
+          <button class="text-brand text-sm">筛选</button>
+        </div>
+      </div>
+
+      <div class="mt-4 space-y-4" id="recordList"></div>
+    </div>
+  </div>
+
+  <script>
+    const records = {
+      in: [
+        { title: '工业锂电池组', code: 'RK20251127001', qty: '120 箱', status: '待审核', time: '11-27 14:30', tag: '入库' },
+        { title: '绝缘手套', code: 'RK20251126003', qty: '80 双', status: '已确认', time: '11-26 09:15', tag: '入库' }
+      ],
+      out: [
+        { title: '工程照明灯', code: 'CK20251125002', qty: '18 套', status: '已发放', time: '11-25 16:40', tag: '出库' },
+        { title: '工业锂电池组', code: 'CK20251124005', qty: '40 箱', status: '待审批', time: '11-24 11:20', tag: '出库' }
+      ],
+      check: [
+        { title: '南仓库 · A/B 区', code: 'PD20251123001', qty: '覆盖 42 SKU', status: '盘点中', time: '11-23 18:05', tag: '盘点' }
+      ]
+    };
+
+    const list = document.getElementById('recordList');
+    const tabs = document.querySelectorAll('.tab');
+    let activeTab = 'in';
+
+    function render() {
+      list.innerHTML = '';
+      records[activeTab].forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl border border-gray-100 p-4 shadow-sm';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-900 font-semibold">${item.title}</p>
+              <p class="text-xs text-gray-500 mt-0.5">${item.code}</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full ${item.status.includes('待') ? 'bg-amber-50 text-amber-600' : item.status.includes('盘点') ? 'bg-brand/10 text-brand' : 'bg-emerald-50 text-emerald-600'}">
+              ${item.status}
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-sm text-gray-600 mt-3">
+            <div class="flex items-center space-x-2">
+              <span class="text-gray-500">数量：</span>
+              <span class="font-semibold">${item.qty}</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <i class="fa-regular fa-clock text-brand"></i>
+              <span>${item.time}</span>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center justify-between text-xs text-brand">
+            <button class="flex items-center space-x-1">
+              <i class="fa-regular fa-file-lines"></i>
+              <span>查看详情</span>
+            </button>
+            <button class="flex items-center space-x-1">
+              <i class="fa-solid fa-share-nodes"></i>
+              <span>分享 · 导出</span>
+            </button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    render();
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('bg-brand', 'text-white'));
+        tabs.forEach(t => t.classList.add('bg-gray-100', 'text-gray-600'));
+        tab.classList.add('bg-brand', 'text-white');
+        tab.classList.remove('bg-gray-100', 'text-gray-600');
+        activeTab = tab.dataset.tab;
+        render();
+      });
+    });
+  </script>
+</body>
+
+</html>
+

@@ -1,0 +1,69 @@
+<navigation-bar title="创建盘点单" showBack="{{true}}"></navigation-bar>
+<view class="container">
+  <!-- 仓库选择 -->
+  <view class="section">
+    <view class="section-title">盘点范围</view>
+    <picker mode="selector" range="{{warehouses}}" range-key="name" value="{{warehouseIndex}}" bindchange="onWarehouseChange">
+      <view class="picker-item">
+        <text>{{warehouseIndex >= 0 && warehouses[warehouseIndex] ? warehouses[warehouseIndex].name : '请选择仓库'}}</text>
+        <text class="picker-arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 盘点列表 -->
+  <view class="section">
+    <view class="section-title">盘点列表</view>
+    <view class="item-card" wx:for="{{checkItems}}" wx:key="materialId">
+      <view class="item-header">
+        <view class="item-info">
+          <text class="item-name">{{item.materialName}}</text>
+          <text class="item-location">货位：{{item.location || '未知'}}</text>
+        </view>
+      </view>
+      <view class="item-stats">
+        <view class="stat-item">
+          <text class="stat-label">账面数量</text>
+          <text class="stat-value">{{item.bookQuantity}} {{item.unit}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">实际数量</text>
+          <view class="quantity-control">
+            <view class="quantity-btn" bindtap="decreaseQuantity" data-index="{{index}}">-</view>
+            <input class="quantity-input" 
+                   type="number" 
+                   value="{{item.realQuantity}}" 
+                   bindinput="onQuantityChange"
+                   data-index="{{index}}" />
+            <view class="quantity-btn" bindtap="increaseQuantity" data-index="{{index}}">+</view>
+          </view>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">盘盈/亏</text>
+          <text class="stat-diff {{item.realQuantity - item.bookQuantity > 0 ? 'gain' : (item.realQuantity - item.bookQuantity < 0 ? 'loss' : '')}}">
+            {{item.realQuantity - item.bookQuantity > 0 ? '+' : ''}}{{item.realQuantity - item.bookQuantity}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 盘盈盘亏统计 -->
+  <view class="summary-card">
+    <view class="summary-item">
+      <text class="summary-label">盘盈数量</text>
+      <text class="summary-value gain">+{{gainTotal}}</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-label">盘亏数量</text>
+      <text class="summary-value loss">{{lossTotal}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <button class="btn-draft" bindtap="saveDraft" loading="{{loading}}">保存草稿</button>
+    <button class="btn-submit" bindtap="submitCheck" loading="{{loading}}">提交审核</button>
+  </view>
+</view>
+

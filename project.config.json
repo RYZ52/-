@@ -1,0 +1,57 @@
+{
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": false,
+    "enhance": false,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": false,
+    "minifyWXML": true,
+    "skylineRenderEnable": false,
+    "urlCheck": false,
+    "checkInvalidKey": true
+  },
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "test_words_api"
+      },
+      {
+        "type": "suffix",
+        "value": ".pyc"
+      },
+      {
+        "type": "suffix",
+        "value": ".pyo"
+      },
+      {
+        "type": "suffix",
+        "value": ".pyd"
+      },
+      {
+        "type": "suffix",
+        "value": ".log"
+      },
+      {
+        "type": "file",
+        "value": "test_words_api/db.sqlite3"
+      },
+      {
+        "type": "file",
+        "value": "test_words_api/.env"
+      }
+    ],
+    "include": []
+  },
+  "appid": "wx8a0ebf3d7bbe83fb",
+  "editorSetting": {}
+}

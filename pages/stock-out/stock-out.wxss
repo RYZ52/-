@@ -1,0 +1,8 @@
+.container { padding: 32rpx; background: #f5f5f5; min-height: 100vh; }
+.form-section { background: #fff; border-radius: 24rpx; padding: 32rpx; }
+.form-item { margin-bottom: 32rpx; }
+.label { display: block; font-size: 26rpx; color: #666; margin-bottom: 16rpx; }
+.input { width: 100%; height: 88rpx; background: #f5f5f5; border-radius: 24rpx; padding: 0 32rpx; }
+.action-bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 24rpx 32rpx; background: #fff; }
+.btn { width: 100%; height: 88rpx; border-radius: 24rpx; background: #007AFF; color: #fff; }
+

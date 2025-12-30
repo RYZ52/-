@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仓库登记 · 个人中心</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-omM1m9P0hJv3Qg8i0qPfFY6g6gW6yxJ7XJzBkYOPxfN3C4kbTzV8oPZ0wWk8WAoyJFgbc5oTYEe1wdZ5seEW0g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#007AFF'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+      background: #f2f5f9;
+    }
+
+    .device-shadow {
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.16);
+    }
+
+    .toggle {
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6">
+  <div class="w-[393px] h-[852px] bg-white rounded-[28px] device-shadow overflow-hidden border border-gray-200">
+    <div class="bg-white sticky top-0 z-20">
+      <div class="h-6 px-4 flex items-center justify-between text-[12px] text-gray-700">
+        <span>9:41</span>
+        <div class="flex items-center space-x-1 text-gray-500">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-three-quarters"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-full overflow-y-auto px-6 pb-6">
+      <div class="mt-6 bg-gradient-to-br from-brand to-brand/70 rounded-3xl text-white p-5 flex items-center">
+        <img src="https://i.pravatar.cc/80?img=12" alt="avatar" class="w-14 h-14 rounded-2xl border-2 border-white/50 mr-4">
+        <div>
+          <p class="text-sm uppercase tracking-[0.3em] text-white/70">管理员</p>
+          <h1 class="text-xl font-semibold mt-1">李晓峰</h1>
+          <p class="text-sm text-white/80 mt-1">南仓库 · 仓库主管</p>
+        </div>
+        <span class="ml-auto text-xs bg-white/20 px-3 py-1 rounded-full">在线</span>
+      </div>
+
+      <div class="mt-5 bg-white rounded-3xl border border-gray-100 shadow-sm divide-y">
+        <div class="px-4 py-4 flex items-center justify-between">
+          <div>
+            <p class="text-gray-900 font-semibold">账户与权限</p>
+            <p class="text-xs text-gray-500 mt-1">角色：管理员 · 数据范围：全仓</p>
+          </div>
+          <button class="text-brand text-sm font-medium">管理</button>
+        </div>
+        <div class="px-4 py-4 flex items-center justify-between">
+          <div>
+            <p class="text-gray-900 font-semibold">企业信息</p>
+            <p class="text-xs text-gray-500 mt-1">极数能源科技 · 仓库编号 03</p>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-400"></i>
+        </div>
+      </div>
+
+      <div class="mt-5 bg-white rounded-3xl border border-gray-100 shadow-sm divide-y text-sm">
+        <button class="w-full px-4 py-4 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <span class="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
+              <i class="fa-solid fa-moon"></i>
+            </span>
+            <div>
+              <p class="text-gray-900 font-semibold">夜间模式</p>
+              <p class="text-xs text-gray-500 mt-0.5">适配夜间仓库作业环境</p>
+            </div>
+          </div>
+          <div class="bg-gray-200 w-12 h-6 rounded-full relative">
+            <div id="darkToggle" class="toggle absolute left-0.5 top-0.5 w-5 h-5 rounded-full bg-white shadow"></div>
+          </div>
+        </button>
+        <button class="w-full px-4 py-4 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <span class="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
+              <i class="fa-solid fa-shield-check"></i>
+            </span>
+            <div>
+              <p class="text-gray-900 font-semibold">安全中心</p>
+              <p class="text-xs text-gray-500 mt-0.5">密码重置 · 登录设备管理</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-400"></i>
+        </button>
+        <button class="w-full px-4 py-4 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <span class="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
+              <i class="fa-solid fa-bell"></i>
+            </span>
+            <div>
+              <p class="text-gray-900 font-semibold">消息提醒</p>
+              <p class="text-xs text-gray-500 mt-0.5">库存预警 · 盘点审核 · 待办</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-400"></i>
+        </button>
+        <button class="w-full px-4 py-4 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <span class="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
+              <i class="fa-solid fa-circle-question"></i>
+            </span>
+            <div>
+              <p class="text-gray-900 font-semibold">帮助中心</p>
+              <p class="text-xs text-gray-500 mt-0.5">查看教程与常见问题</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-400"></i>
+        </button>
+      </div>
+
+      <div class="mt-5 bg-white rounded-3xl border border-gray-100 shadow-sm">
+        <div class="px-4 py-4 flex items-center justify-between text-sm">
+          <div>
+            <p class="text-gray-900 font-semibold">最近登录设备</p>
+            <p class="text-xs text-gray-500 mt-0.5">iPhone 16 Pro · 深圳市 · 11-26 22:10</p>
+          </div>
+          <button class="text-brand font-medium">查看</button>
+        </div>
+      </div>
+
+      <button
+        class="mt-6 w-full py-4 rounded-2xl bg-brand text-white text-base font-semibold shadow-lg shadow-brand/30">退出登录</button>
+    </div>
+  </div>
+
+  <script>
+    let darkMode = false;
+    const toggle = document.getElementById('darkToggle');
+    toggle.parentElement.addEventListener('click', () => {
+      darkMode = !darkMode;
+      toggle.style.transform = darkMode ? 'translateX(26px)' : 'translateX(0)';
+      toggle.parentElement.classList.toggle('bg-brand', darkMode);
+      toggle.parentElement.classList.toggle('bg-gray-200', !darkMode);
+      document.body.style.background = darkMode ? '#111827' : '#f2f5f9';
+    });
+  </script>
+</body>
+
+</html>
+

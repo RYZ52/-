@@ -1,0 +1,110 @@
+.login-container {
+  padding: 60rpx 48rpx;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f4f7fb 0%, #e9edf3 100%);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 80rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  letter-spacing: 0.2em;
+  margin-bottom: 20rpx;
+}
+
+.title {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.desc {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.login-tabs {
+  display: flex;
+  background: #f5f5f5;
+  border-radius: 24rpx;
+  padding: 6rpx;
+  margin-bottom: 60rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  border-radius: 18rpx;
+  font-size: 28rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  background: #fff;
+  color: #007AFF;
+  font-weight: 500;
+}
+
+.login-content {
+  margin-top: 40rpx;
+}
+
+.wechat-tip {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.label {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.input {
+  width: 100%;
+  height: 88rpx;
+  background: #f5f5f5;
+  border-radius: 24rpx;
+  padding: 0 32rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.login-btn {
+  width: 100%;
+  height: 88rpx;
+  border-radius: 24rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-top: 60rpx;
+}
+
+.login-btn.primary {
+  background: #007AFF;
+  color: #fff;
+}
+
+.login-btn.primary::after {
+  border: none;
+}
+

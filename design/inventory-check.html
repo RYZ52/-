@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仓库登记 · 库存盘点</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-omM1m9P0hJv3Qg8i0qPfFY6g6gW6yxJ7XJzBkYOPxfN3C4kbTzV8oPZ0wWk8WAoyJFgbc5oTYEe1wdZ5seEW0g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#007AFF'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+      background: #f3f6fb;
+    }
+
+    .device-shadow {
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.16);
+    }
+
+    .pressable:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6">
+  <div class="w-[393px] h-[852px] bg-white rounded-[28px] device-shadow overflow-hidden border border-gray-200">
+    <div class="bg-white sticky top-0 z-20">
+      <div class="h-6 px-4 flex items-center justify-between text-[12px] text-gray-700">
+        <span>9:41</span>
+        <div class="flex items-center space-x-1 text-gray-500">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-three-quarters"></i>
+        </div>
+      </div>
+      <div class="px-6 py-4 flex items-center space-x-3 border-b border-gray-100">
+        <button class="pressable text-gray-500 text-lg">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div>
+          <p class="text-xs text-gray-400">库存盘点</p>
+          <h1 class="text-xl font-semibold text-gray-900">盘点单 - 2025Q4</h1>
+        </div>
+        <button
+          class="pressable ml-auto px-3 py-2 rounded-2xl bg-brand/10 text-brand text-sm font-medium flex items-center space-x-2">
+          <i class="fa-regular fa-plus"></i>
+          <span>新增盘点单</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="h-full overflow-y-auto px-6 pb-6">
+      <div class="mt-4 bg-gray-50 rounded-2xl p-4 text-sm flex items-center justify-between">
+        <div>
+          <p class="text-gray-900 font-semibold">盘点范围：南仓库 · A/B 区</p>
+          <p class="text-gray-500 mt-1">负责人：张伟 · 截止：11-30 18:00</p>
+        </div>
+        <button class="text-brand text-xs">调整</button>
+      </div>
+
+      <div class="mt-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-gray-900">盘点列表</h2>
+          <button class="text-sm text-gray-500 flex items-center space-x-1">
+            <i class="fa-solid fa-filter"></i>
+            <span>按分类筛选</span>
+          </button>
+        </div>
+
+        <div class="mt-4 space-y-4" id="inventoryList"></div>
+      </div>
+
+      <div class="mt-6 bg-brand/5 border border-brand/10 rounded-3xl p-4">
+        <div class="flex items-center justify-between text-sm text-gray-700">
+          <span>盘盈数量</span>
+          <span class="text-emerald-600 font-semibold" id="gainCount">+0</span>
+        </div>
+        <div class="flex items-center justify-between text-sm text-gray-700 mt-2">
+          <span>盘亏数量</span>
+          <span class="text-red-500 font-semibold" id="lossCount">0</span>
+        </div>
+      </div>
+
+      <div class="mt-8 flex space-x-3">
+        <button
+          class="pressable flex-1 py-4 rounded-2xl border border-gray-200 text-gray-600 font-semibold">保存草稿</button>
+        <button
+          class="pressable flex-1 py-4 rounded-2xl bg-brand text-white text-base font-semibold shadow-lg shadow-brand/30">提交审核</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const items = [
+      { name: '工业锂电池组', spec: '48V / 60Ah', book: 120, real: 118, location: 'A-03', unit: '箱' },
+      { name: '绝缘手套', spec: '35kV 防护', book: 80, real: 86, location: 'A-08', unit: '双' },
+      { name: '工程照明灯', spec: 'LED 150W', book: 44, real: 44, location: 'B-01', unit: '套' }
+    ];
+
+    const container = document.getElementById('inventoryList');
+    const gains = document.getElementById('gainCount');
+    const losses = document.getElementById('lossCount');
+
+    let gainTotal = 0;
+    let lossTotal = 0;
+
+    items.forEach((item, index) => {
+      const diff = item.real - item.book;
+      if (diff > 0) gainTotal += diff;
+      if (diff < 0) lossTotal += Math.abs(diff);
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded-3xl border border-gray-100 p-4 space-y-3 shadow-sm';
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-900 font-semibold">${item.name}</p>
+            <p class="text-xs text-gray-500 mt-0.5">${item.spec}</p>
+          </div>
+          <span class="text-xs text-gray-500">货位 ${item.location}</span>
+        </div>
+        <div class="grid grid-cols-3 text-center text-sm">
+          <div>
+            <p class="text-gray-500 text-xs">账面数量</p>
+            <p class="text-gray-900 font-semibold">${item.book} ${item.unit}</p>
+          </div>
+          <div>
+            <p class="text-gray-500 text-xs">实际数量</p>
+            <div class="flex items-center justify-center space-x-2 mt-1">
+              <button class="w-8 h-8 rounded-2xl border border-gray-200 text-gray-500" data-action="minus" data-index="${index}">-</button>
+              <span class="text-gray-900 font-semibold" data-value="${index}">${item.real}</span>
+              <button class="w-8 h-8 rounded-2xl border border-gray-200 text-gray-500" data-action="plus" data-index="${index}">+</button>
+            </div>
+          </div>
+          <div>
+            <p class="text-gray-500 text-xs">盘盈/亏</p>
+            <p class="font-semibold ${diff === 0 ? 'text-gray-500' : diff > 0 ? 'text-emerald-600' : 'text-red-500'}" data-result="${index}">
+              ${diff > 0 ? '+' : ''}${diff}
+            </p>
+          </div>
+        </div>`;
+      container.appendChild(card);
+    });
+
+    gains.textContent = `+${gainTotal}`;
+    losses.textContent = lossTotal.toString();
+
+    container.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const idx = Number(btn.dataset.index);
+      const valueNode = document.querySelector(`[data-value="${idx}"]`);
+      const resultNode = document.querySelector(`[data-result="${idx}"]`);
+      let current = Number(valueNode.textContent);
+      current = action === 'plus' ? current + 1 : Math.max(0, current - 1);
+      valueNode.textContent = current;
+
+      const book = items[idx].book;
+      const diff = current - book;
+      resultNode.textContent = `${diff > 0 ? '+' : ''}${diff}`;
+      resultNode.className = `font-semibold ${diff === 0 ? 'text-gray-500' : diff > 0 ? 'text-emerald-600' : 'text-red-500'}`;
+
+      gainTotal = 0;
+      lossTotal = 0;
+      document.querySelectorAll('[data-result]').forEach((node, i) => {
+        const val = Number(node.textContent);
+        if (val > 0) gainTotal += val;
+        if (val < 0) lossTotal += Math.abs(val);
+        items[i].real = Number(document.querySelector(`[data-value="${i}"]`).textContent);
+      });
+      gains.textContent = `+${gainTotal}`;
+      losses.textContent = lossTotal.toString();
+    });
+  </script>
+</body>
+
+</html>
+

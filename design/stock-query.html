@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仓库登记 · 库存查询</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-omM1m9P0hJv3Qg8i0qPfFY6g6gW6yxJ7XJzBkYOPxfN3C4kbTzV8oPZ0wWk8WAoyJFgbc5oTYEe1wdZ5seEW0g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#007AFF'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+      background: #f2f5fa;
+    }
+
+    .device-shadow {
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.16);
+    }
+
+    .pressable:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6">
+  <div class="w-[393px] h-[852px] bg-white rounded-[28px] device-shadow overflow-hidden border border-gray-200">
+    <div class="bg-white sticky top-0 z-20">
+      <div class="h-6 px-4 flex items-center justify-between text-[12px] text-gray-700">
+        <span>9:41</span>
+        <div class="flex items-center space-x-1 text-gray-500">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-three-quarters"></i>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-b border-gray-100">
+        <p class="text-xs text-gray-400">库存查询</p>
+        <h1 class="text-xl font-semibold text-gray-900 mt-1">实时库存</h1>
+      </div>
+    </div>
+
+    <div class="h-full overflow-y-auto px-6 pb-6">
+      <div class="mt-4 bg-white border border-gray-100 rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center space-x-2">
+          <div class="flex items-center flex-1 px-3 py-2 bg-gray-50 rounded-2xl">
+            <i class="fa-solid fa-magnifying-glass text-brand mr-2"></i>
+            <input type="text" id="searchInput" placeholder="输入物资名称/规格"
+              class="flex-1 bg-transparent outline-none text-sm" />
+          </div>
+          <button id="filterBtn"
+            class="pressable w-12 h-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center text-lg">
+            <i class="fa-solid fa-sliders"></i>
+          </button>
+        </div>
+        <div class="mt-4 grid grid-cols-3 gap-2 text-xs" id="filterTags">
+          <button data-filter="all"
+            class="filter-tag px-3 py-1.5 rounded-full bg-brand text-white font-medium">全部物资</button>
+          <button data-filter="low" class="filter-tag px-3 py-1.5 rounded-full bg-gray-100 text-gray-600">库存预警</button>
+          <button data-filter="location"
+            class="filter-tag px-3 py-1.5 rounded-full bg-gray-100 text-gray-600">南区仓</button>
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between text-xs text-gray-500">
+        <span>共 <strong id="count" class="text-brand">0</strong> 条结果</span>
+        <button class="text-brand font-medium flex items-center space-x-1">
+          <i class="fa-regular fa-file-excel"></i>
+          <span>导出 Excel</span>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4" id="resultList"></div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      { name: '工业锂电池组', spec: '48V / 60Ah', qty: 118, unit: '箱', amount: '180,000', location: '南区 A-03', status: 'normal' },
+      { name: '绝缘手套', spec: '35kV 防护', qty: 86, unit: '双', amount: '9,800', location: '南区 A-08', status: 'normal' },
+      { name: '工程照明灯', spec: 'LED 150W', qty: 14, unit: '套', amount: '21,000', location: '北区 B-01', status: 'low' },
+      { name: '安全帽', spec: 'ABS 加强型', qty: 320, unit: '顶', amount: '12,800', location: '北区 B-05', status: 'normal' }
+    ];
+
+    const list = document.getElementById('resultList');
+    const count = document.getElementById('count');
+    const searchInput = document.getElementById('searchInput');
+    const filterTags = document.querySelectorAll('.filter-tag');
+
+    let activeFilter = 'all';
+
+    function render() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = data.filter(item => {
+        const matchKeyword = item.name.toLowerCase().includes(keyword) || item.spec.toLowerCase().includes(keyword);
+        const matchFilter =
+          activeFilter === 'all' ||
+          (activeFilter === 'low' && item.status === 'low') ||
+          (activeFilter === 'location' && item.location.includes('南区'));
+        return matchKeyword && matchFilter;
+      });
+
+      count.textContent = filtered.length;
+      list.innerHTML = '';
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl border border-gray-100 p-4 shadow-sm';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-900 font-semibold">${item.name}</p>
+              <p class="text-xs text-gray-500 mt-0.5">${item.spec}</p>
+            </div>
+            <span class="text-xs ${item.status === 'low' ? 'text-red-500 bg-red-50' : 'text-emerald-600 bg-emerald-50'} px-3 py-1 rounded-full">
+              ${item.status === 'low' ? '库存不足' : '库存充足'}
+            </span>
+          </div>
+          <div class="grid grid-cols-3 mt-3 text-center text-sm">
+            <div>
+              <p class="text-gray-500 text-xs">数量</p>
+              <p class="text-gray-900 font-semibold">${item.qty} ${item.unit}</p>
+            </div>
+            <div>
+              <p class="text-gray-500 text-xs">账面金额</p>
+              <p class="text-gray-900 font-semibold">¥${item.amount}</p>
+            </div>
+            <div>
+              <p class="text-gray-500 text-xs">存放位置</p>
+              <p class="text-gray-900 font-semibold">${item.location}</p>
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    render();
+
+    searchInput.addEventListener('input', () => render());
+    filterTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        filterTags.forEach(t => t.classList.remove('bg-brand', 'text-white'));
+        filterTags.forEach(t => t.classList.add('bg-gray-100', 'text-gray-600'));
+        tag.classList.add('bg-brand', 'text-white');
+        tag.classList.remove('bg-gray-100', 'text-gray-600');
+        activeFilter = tag.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById('filterBtn').addEventListener('click', () => {
+      alert('弹出高级筛选面板（原型交互）');
+    });
+  </script>
+</body>
+
+</html>
+

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仓库登记 · 登录</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-omM1m9P0hJv3Qg8i0qPfFY6g6gW6yxJ7XJzBkYOPxfN3C4kbTzV8oPZ0wWk8WAoyJFgbc5oTYEe1wdZ5seEW0g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#007AFF'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+      background: radial-gradient(circle at top, #f4f7fb, #e9edf3);
+    }
+
+    .device-shadow {
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.18);
+    }
+
+    .pressable:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6">
+  <div class="w-[393px] h-[852px] bg-white rounded-[28px] device-shadow overflow-hidden border border-gray-200">
+    <div class="bg-white">
+      <div class="h-6 px-4 flex items-center justify-between text-[12px] text-gray-700">
+        <span>9:41</span>
+        <div class="flex items-center space-x-1 text-gray-500">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-three-quarters"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-full overflow-y-auto pb-12 px-6">
+      <div class="mt-6">
+        <p class="text-sm uppercase tracking-[0.4em] text-gray-400 mb-2">Warehouse Keeper</p>
+        <h1 class="text-3xl font-semibold text-gray-900">欢迎回来</h1>
+        <p class="text-gray-500 mt-2 text-base">登录以管理仓库登记数据，开启高效数字化工作台。</p>
+      </div>
+
+      <div class="mt-8 bg-gray-50 rounded-2xl p-3 flex text-sm font-medium">
+        <button data-tab="wechat"
+          class="tab-button flex-1 py-3 rounded-xl text-center transition-all duration-200 bg-white text-brand shadow">微信快捷登录</button>
+        <button data-tab="account"
+          class="tab-button flex-1 py-3 rounded-xl text-center transition-all duration-200 text-gray-500">账号密码登录</button>
+      </div>
+
+      <div id="wechat" class="tab-panel mt-8 space-y-6">
+        <div class="bg-gradient-to-r from-brand/10 to-brand/5 border border-brand/20 rounded-2xl p-4 flex items-center">
+          <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-brand text-2xl mr-4">
+            <i class="fa-brands fa-weixin"></i>
+          </div>
+          <div>
+            <p class="text-gray-900 font-semibold">微信授权一键登录</p>
+            <p class="text-sm text-gray-500">获取 openid，自动绑定仓库账号</p>
+          </div>
+        </div>
+        <button
+          class="pressable w-full py-4 rounded-2xl bg-brand text-white text-base font-semibold shadow-lg shadow-brand/40 transition active:scale-95">立即授权登录</button>
+        <div class="text-center text-xs text-gray-500">
+          登录即代表同意
+          <a class="text-brand underline" href="#">《服务协议》</a> 与
+          <a class="text-brand underline" href="#">《隐私政策》</a>
+        </div>
+      </div>
+
+      <div id="account" class="tab-panel hidden mt-8 space-y-4">
+        <div>
+          <label class="text-sm text-gray-500">企业账号</label>
+          <div class="mt-2 bg-gray-50 rounded-2xl px-4 py-3 flex items-center focus-within:ring-2 focus-within:ring-brand">
+            <i class="fa-regular fa-building text-brand mr-3"></i>
+            <input type="text" placeholder="请输入企业账号"
+              class="flex-1 bg-transparent outline-none text-gray-900 placeholder-gray-400" />
+          </div>
+        </div>
+        <div>
+          <label class="text-sm text-gray-500">密码</label>
+          <div class="mt-2 bg-gray-50 rounded-2xl px-4 py-3 flex items-center focus-within:ring-2 focus-within:ring-brand">
+            <i class="fa-solid fa-lock text-brand mr-3"></i>
+            <input type="password" placeholder="请输入密码"
+              class="flex-1 bg-transparent outline-none text-gray-900 placeholder-gray-400" />
+            <button class="text-sm text-brand font-medium">忘记?</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <label class="flex items-center space-x-2 text-gray-600">
+            <input type="checkbox" class="accent-brand" checked />
+            <span>记住登录状态</span>
+          </label>
+          <a class="text-brand font-medium" href="#">账号申领</a>
+        </div>
+        <button
+          class="pressable w-full py-4 rounded-2xl bg-brand text-white text-base font-semibold shadow-lg shadow-brand/40 transition active:scale-95">登录工作台</button>
+        <button class="pressable w-full py-4 rounded-2xl border border-gray-200 text-gray-700 font-semibold">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((b) => b.classList.remove('bg-white', 'text-brand', 'shadow'));
+        panels.forEach((panel) => panel.classList.add('hidden'));
+        btn.classList.add('bg-white', 'text-brand', 'shadow');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+
+</html>
+

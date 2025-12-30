@@ -1,0 +1,74 @@
+<navigation-bar title="工作台" showBack="{{false}}"></navigation-bar>
+
+<view class="home-container">
+  <!-- 用户信息 -->
+  <view class="user-header">
+    <text class="greeting">下午好，{{userInfo && userInfo.username ? userInfo.username : '用户'}}</text>
+    <text class="subtitle">今日有 {{todayRecords.length}} 条待审核记录</text>
+  </view>
+
+  <!-- 库存概览 -->
+  <view class="stats-section">
+    <view class="stat-card primary">
+      <text class="stat-label">库存总览</text>
+      <text class="stat-value">{{stockSummary.total_quantity}}</text>
+      <text class="stat-trend">+8% 本周</text>
+    </view>
+    <view class="stat-card">
+      <view class="stat-header">
+        <text class="stat-label">预警物资</text>
+        <text class="stat-badge">{{stockSummary.low_stock_count}}</text>
+      </view>
+      <view class="stat-list">
+        <view class="stat-item" wx:for="{{lowStockList}}" wx:key="id">
+          <text class="item-name">{{item.material && item.material.name ? item.material.name : '未知物资'}}</text>
+          <text class="item-trend">-12%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心功能 -->
+  <view class="functions-section">
+    <view class="section-title">
+      <text>核心功能</text>
+      <text class="more">全部</text>
+    </view>
+    <view class="function-grid">
+      <view class="function-item" bindtap="goToStockIn">
+        <view class="function-icon primary">入库</view>
+        <text>入库</text>
+      </view>
+      <view class="function-item" bindtap="goToStockOut">
+        <view class="function-icon primary">出库</view>
+        <text>出库</text>
+      </view>
+      <view class="function-item" bindtap="goToInventoryCheck">
+        <view class="function-icon primary">盘点</view>
+        <text>盘点</text>
+      </view>
+      <view class="function-item" bindtap="goToStockQuery">
+        <view class="function-icon primary">查询</view>
+        <text>查询</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日动态 -->
+  <view class="records-section">
+    <view class="section-title">
+      <text>今日动态</text>
+      <text class="date">{{date}}</text>
+    </view>
+    <view class="record-list">
+      <view class="record-item" wx:for="{{todayRecords}}" wx:key="id">
+        <view class="record-info">
+          <text class="record-title">{{item.material && item.material.name ? item.material.name : '未知'}} · {{item.quantity || 0}} {{item.unit || '件'}}</text>
+          <text class="record-time">{{item.created_at || ''}}</text>
+        </view>
+        <text class="record-status">待审核</text>
+      </view>
+    </view>
+  </view>
+</view>
+

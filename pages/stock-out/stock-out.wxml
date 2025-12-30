@@ -1,0 +1,34 @@
+<navigation-bar title="物资出库登记" showBack="{{true}}"></navigation-bar>
+<view class="container">
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">物资名称</text>
+      <input class="input" placeholder="请输入物资名称" 
+             data-field="material_name" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">单位</text>
+      <input class="input" placeholder="请输入单位" 
+             data-field="unit" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">出库数量</text>
+      <input class="input" type="number" placeholder="请输入数量" 
+             data-field="quantity" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">领取人</text>
+      <input class="input" placeholder="请输入领取人" 
+             data-field="receiver" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">用途</text>
+      <input class="input" placeholder="请输入用途" 
+             data-field="purpose" bindinput="onInput" />
+    </view>
+  </view>
+  <view class="action-bar">
+    <button class="btn submit" bindtap="onSubmit" loading="{{loading}}">提交出库</button>
+  </view>
+</view>
+

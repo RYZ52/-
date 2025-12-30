@@ -1,0 +1,24 @@
+<view class="weui-navigation-bar">
+  <view class="weui-navigation-bar__inner" style="color: {{color}}; background: {{background}}; padding-top: {{statusBarHeight}}px; height: {{navHeight}}px;">
+
+    <!-- 左侧按钮 -->
+    <view class='weui-navigation-bar__left'>
+      <view wx:if="{{showBack}}" 
+              bindtap="back"
+              class="weui-navigation-bar__btn_goback_wrapper"
+              hover-class="weui-active"
+            hover-stay-time="100">
+        <view class="weui-navigation-bar__btn_goback"></view>
+          </view>
+    </view>
+
+    <!-- 标题 -->
+    <view class='weui-navigation-bar__center'>
+      <text wx:if="{{title}}">{{title}}</text>
+    </view>
+    
+    <!-- 右侧留空 -->
+    <view class='weui-navigation-bar__right'>
+    </view>
+  </view>
+</view>

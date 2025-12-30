@@ -1,0 +1,59 @@
+<navigation-bar title="物资库存详情" showBack="{{true}}"></navigation-bar>
+<view class="container">
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="detail" wx:else>
+    <!-- 基本信息 -->
+    <view class="section">
+      <view class="section-title">基本信息</view>
+      <view class="info-item">
+        <text class="info-label">物资名称</text>
+        <text class="info-value">{{detail.material_name}}</text>
+      </view>
+      <view class="info-item" wx:if="{{detail.material && detail.material.specification}}">
+        <text class="info-label">规格</text>
+        <text class="info-value">{{detail.material.specification}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">当前库存</text>
+        <text class="info-value">{{detail.quantity}} {{detail.material && detail.material.unit || '件'}}</text>
+      </view>
+      <view class="info-item" wx:if="{{detail.amount}}">
+        <text class="info-label">账面金额</text>
+        <text class="info-value">¥{{detail.amount}}</text>
+      </view>
+    </view>
+
+    <!-- 仓库信息 -->
+    <view class="section">
+      <view class="section-title">仓库信息</view>
+      <view class="info-item">
+        <text class="info-label">仓库名称</text>
+        <text class="info-value">{{detail.warehouse_name}}</text>
+      </view>
+      <view class="info-item" wx:if="{{detail.warehouse && detail.warehouse.address}}">
+        <text class="info-label">仓库地址</text>
+        <text class="info-value">{{detail.warehouse.address}}</text>
+      </view>
+    </view>
+
+    <!-- 安全库存 -->
+    <view class="section">
+      <view class="section-title">库存状态</view>
+      <view class="info-item">
+        <text class="info-label">安全库存</text>
+        <text class="info-value">{{detail.material && detail.material.safety_stock || 0}} {{detail.material && detail.material.unit || '件'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">状态</text>
+        <text class="info-value status-{{detail.quantity <= (detail.material && detail.material.safety_stock || 0) ? 'low' : 'normal'}}">
+          {{detail.quantity <= (detail.material && detail.material.safety_stock || 0) ? '库存不足' : '库存正常'}}
+        </text>
+      </view>
+    </view>
+  </view>
+</view>
+
+

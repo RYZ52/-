@@ -1,0 +1,99 @@
+<navigation-bar title="记录管理" showBack="{{true}}"></navigation-bar>
+<view class="container" style="padding-top: {{navBarHeight || 88}}px;">
+  <view class="tabs">
+    <view class="tab {{activeTab === 'in' ? 'active' : ''}}" 
+          data-tab="in" bindtap="switchTab">入库</view>
+    <view class="tab {{activeTab === 'out' ? 'active' : ''}}" 
+          data-tab="out" bindtap="switchTab">出库</view>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+  
+  <!-- 空状态 -->
+  <view class="empty" wx:elif="{{empty && !loading}}">
+    <view class="empty-icon">📋</view>
+    <text class="empty-text">暂无{{activeTab === 'in' ? '入库' : '出库'}}记录</text>
+    <text class="empty-hint">点击首页的"入库登记"或"出库登记"创建记录</text>
+  </view>
+  
+  <!-- 列表 -->
+  <view class="list" wx:if="{{!loading && !empty}}" bindtap="onListTap">
+    <view class="swipe-item" wx:for="{{list}}" wx:key="id" wx:for-index="idx">
+      <block wx:if="{{activeTab === 'in'}}">
+        <view class="delete-btn" bindtap="deleteEntry" data-id="{{item.id}}" data-index="{{idx}}">
+          <text>删除</text>
+        </view>
+        <view 
+          class="item swipe-content" 
+          data-index="{{idx}}"
+          data-id="{{item.id}}" 
+          data-type="{{activeTab}}"
+          style="transform: translateX({{item.swipeX || 0}}px);"
+          bindtouchstart="onTouchStart"
+          bindtouchmove="onTouchMove"
+          bindtouchend="onTouchEnd"
+          bindtouchcancel="onTouchEnd"
+          bindtap="viewDetail">
+          <view class="item-header">
+            <view class="material-info">
+              <text class="material-name">{{item.material_name || '未知物资'}}</text>
+              <text class="material-spec" wx:if="{{item.material && item.material.specification}}">
+                {{item.material.specification}}
+              </text>
+            </view>
+            <text class="status status-{{item.status}}">
+              {{item.status === 'draft' ? '草稿' : item.status === 'pending' ? '待审核' : '已通过'}}
+            </text>
+          </view>
+          <view class="item-info">
+            <text class="info-label">数量：</text>
+            <text class="info-value">{{item.quantity}} {{item.unit}}</text>
+          </view>
+          <view class="item-info" wx:if="{{item.supplier}}">
+            <text class="info-label">供应商：</text>
+            <text class="info-value">{{item.supplier}}</text>
+          </view>
+          <view class="item-info" wx:if="{{item.store_location}}">
+            <text class="info-label">存放位置：</text>
+            <text class="info-value">{{item.store_location}}</text>
+          </view>
+          <view class="item-time">
+            <text class="time-label">入库时间：</text>
+            <text class="time-value">{{item.entry_time || item.created_at}}</text>
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="item" bindtap="viewDetail" data-id="{{item.id}}" data-type="{{activeTab}}">
+          <view class="item-header">
+            <view class="material-info">
+              <text class="material-name">{{item.material_name || '未知物资'}}</text>
+              <text class="material-spec" wx:if="{{item.material && item.material.specification}}">
+                {{item.material.specification}}
+              </text>
+            </view>
+            <text class="status status-{{item.status}}">
+              {{item.status === 'draft' ? '草稿' : item.status === 'pending' ? '待审核' : '已通过'}}
+            </text>
+          </view>
+          <view class="item-info">
+            <text class="info-label">数量：</text>
+            <text class="info-value">{{item.quantity}} {{item.unit}}</text>
+          </view>
+          <view class="item-info" wx:if="{{item.receiver}}">
+            <text class="info-label">接收人：</text>
+            <text class="info-value">{{item.receiver}}</text>
+          </view>
+          <view class="item-time">
+            <text class="time-label">出库时间：</text>
+            <text class="time-value">{{item.out_time || item.created_at}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
+

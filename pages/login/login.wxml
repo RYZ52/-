@@ -1,0 +1,67 @@
+<navigation-bar title="登录" showBack="{{false}}"></navigation-bar>
+
+<view class="login-container">
+  <view class="login-header">
+    <text class="subtitle">Warehouse Keeper</text>
+    <text class="title">欢迎回来</text>
+    <text class="desc">登录以管理仓库登记数据</text>
+  </view>
+
+  <view class="login-tabs">
+    <view class="tab-item {{activeTab === 'wechat' ? 'active' : ''}}" 
+          data-tab="wechat" 
+          bindtap="switchTab">
+      微信快捷登录
+    </view>
+    <view class="tab-item {{activeTab === 'account' ? 'active' : ''}}" 
+          data-tab="account" 
+          bindtap="switchTab">
+      账号密码登录
+    </view>
+  </view>
+
+  <!-- 微信登录 -->
+  <view class="login-content" wx:if="{{activeTab === 'wechat'}}">
+    <view class="wechat-tip">
+      <text class="tip-title">微信快捷登录</text>
+      <text class="tip-text">授权后您将获得更好的使用体验：</text>
+      <view class="tip-list">
+        <text class="tip-item">• 快速安全的登录方式</text>
+        <text class="tip-item">• 自动同步您的微信头像和昵称</text>
+        <text class="tip-item">• 无需记忆额外账号密码</text>
+      </view>
+      <text class="tip-note">* 我们会严格保护您的个人信息安全</text>
+    </view>
+    <button class="login-btn primary" 
+            bindtap="handleWechatLogin" 
+            loading="{{loading}}">
+      <text class="btn-text">立即授权登录</text>
+    </button>
+  </view>
+
+  <!-- 账号密码登录 -->
+  <view class="login-content" wx:if="{{activeTab === 'account'}}">
+    <view class="form-item">
+      <text class="label">企业账号</text>
+      <input class="input" 
+             type="text" 
+             placeholder="请输入企业账号"
+             value="{{username}}"
+             bindinput="onUsernameInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">密码</text>
+      <input class="input" 
+             type="password" 
+             placeholder="请输入密码"
+             value="{{password}}"
+             bindinput="onPasswordInput" />
+    </view>
+    <button class="login-btn primary" 
+            bindtap="handlePasswordLogin" 
+            loading="{{loading}}">
+      登录工作台
+    </button>
+  </view>
+</view>
+

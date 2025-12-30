@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仓库登记小程序 · 高保真原型集合</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-omM1m9P0hJv3Qg8i0qPfFY6g6gW6yxJ7XJzBkYOPxfN3C4kbTzV8oPZ0wWk8WAoyJFgbc5oTYEe1wdZ5seEW0g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#007AFF'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 25px 60px rgba(15, 23, 42, .12)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+      background: radial-gradient(circle at top, #e0e7ff, #f8fafc);
+    }
+
+    iframe {
+      width: 100%;
+      height: 940px;
+      border: none;
+      border-radius: 32px;
+      background: white;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen p-8">
+  <header class="max-w-6xl mx-auto mb-10 flex flex-col gap-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-sm uppercase tracking-[0.4em] text-gray-500">Warehouse Keeper</p>
+        <h1 class="text-4xl font-semibold text-gray-900 mt-2">仓库登记微信小程序 · 高保真原型</h1>
+        <p class="text-gray-500 mt-3 max-w-3xl">遵循 iOS 极简设计语言，采用 393×852px 设备框模拟，完整覆盖登录、核心登记、盘点、查询、记录管理与个人中心等关键场景。Tailwind CSS & Font Awesome 支持快速联动所有页面。</p>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-xs text-gray-400 uppercase">更新时间</span>
+        <span class="text-lg font-semibold text-gray-900">2025-11-27</span>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-3 text-sm">
+      <a href="login.html" target="_blank" class="px-4 py-2 rounded-full bg-brand text-white flex items-center space-x-2">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <span>独立页面预览</span>
+      </a>
+      <span class="px-4 py-2 rounded-full bg-white/70 backdrop-blur border border-white/80 text-gray-600">iPhone 16 Pro · 393×852 px</span>
+      <span class="px-4 py-2 rounded-full bg-white/70 backdrop-blur border border-white/80 text-gray-600">Tailwind CSS + Font Awesome</span>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <section class="bg-white rounded-3xl p-6 shadow-card border border-gray-100">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="text-xs text-gray-400">入口引导</p>
+          <h2 class="text-xl font-semibold text-gray-900">登录 · 工作台</h2>
+        </div>
+        <div class="flex space-x-2 text-xs">
+          <span class="px-3 py-1 rounded-full bg-brand/10 text-brand">登录</span>
+          <span class="px-3 py-1 rounded-full bg-brand/10 text-brand">首页</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <p class="text-sm text-gray-500 mb-2">login.html</p>
+          <iframe src="login.html" title="登录页"></iframe>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500 mb-2">home.html</p>
+          <iframe src="home.html" title="首页"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-3xl p-6 shadow-card border border-gray-100">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="text-xs text-gray-400">登记流程</p>
+          <h2 class="text-xl font-semibold text-gray-900">入库 · 出库</h2>
+        </div>
+        <div class="flex space-x-2 text-xs">
+          <span class="px-3 py-1 rounded-full bg-brand/10 text-brand">登记</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <p class="text-sm text-gray-500 mb-2">stock-in.html</p>
+          <iframe src="stock-in.html" title="入库登记"></iframe>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500 mb-2">stock-out.html</p>
+          <iframe src="stock-out.html" title="出库登记"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-3xl p-6 shadow-card border border-gray-100">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="text-xs text-gray-400">库存管控</p>
+          <h2 class="text-xl font-semibold text-gray-900">盘点 · 查询</h2>
+        </div>
+        <div class="flex space-x-2 text-xs">
+          <span class="px-3 py-1 rounded-full bg-brand/10 text-brand">库存</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <p class="text-sm text-gray-500 mb-2">inventory-check.html</p>
+          <iframe src="inventory-check.html" title="库存盘点"></iframe>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500 mb-2">stock-query.html</p>
+          <iframe src="stock-query.html" title="库存查询"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-3xl p-6 shadow-card border border-gray-100">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="text-xs text-gray-400">运营支持</p>
+          <h2 class="text-xl font-semibold text-gray-900">记录管理 · 个人中心</h2>
+        </div>
+        <div class="flex space-x-2 text-xs">
+          <span class="px-3 py-1 rounded-full bg-brand/10 text-brand">管理</span>
+          <span class="px-3 py-1 rounded-full bg-brand/10 text-brand">我的</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <p class="text-sm text-gray-500 mb-2">record-manage.html</p>
+          <iframe src="record-manage.html" title="记录管理"></iframe>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500 mb-2">profile.html</p>
+          <iframe src="profile.html" title="个人中心"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
+

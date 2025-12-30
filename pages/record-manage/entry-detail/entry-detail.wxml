@@ -1,0 +1,84 @@
+<navigation-bar title="入库详情" showBack="{{true}}"></navigation-bar>
+<view class="container">
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+  
+  <view class="detail" wx:else>
+    <!-- 基本信息 -->
+    <view class="section">
+      <view class="section-title">基本信息</view>
+      <view class="info-item">
+        <text class="info-label">物资名称</text>
+        <text class="info-value">{{detail.material_name}}</text>
+      </view>
+      <view class="info-item" wx:if="{{detail.material && detail.material.specification}}">
+        <text class="info-label">规格</text>
+        <text class="info-value">{{detail.material.specification}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">数量</text>
+        <text class="info-value">{{detail.quantity}} {{detail.unit || '件'}}</text>
+      </view>
+      <view class="info-item" wx:if="{{detail.unit_cost}}">
+        <text class="info-label">单价</text>
+        <text class="info-value">¥{{detail.unit_cost}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">总金额</text>
+        <text class="info-value">¥{{detail.total_amount}}</text>
+      </view>
+    </view>
+
+    <!-- 存放信息（只保留存放位置） -->
+    <view class="section" wx:if="{{detail.store_location}}">
+      <view class="section-title">存放信息</view>
+      <view class="info-item">
+        <text class="info-label">存放位置</text>
+        <text class="info-value">{{detail.store_location}}</text>
+      </view>
+    </view>
+
+    <!-- 供应商信息 -->
+    <view class="section" wx:if="{{detail.supplier}}">
+      <view class="section-title">供应商信息</view>
+      <view class="info-item">
+        <text class="info-label">供应商</text>
+        <text class="info-value">{{detail.supplier}}</text>
+      </view>
+    </view>
+
+    <!-- 时间信息 -->
+    <view class="section">
+      <view class="section-title">时间信息</view>
+      <view class="info-item">
+        <text class="info-label">入库时间</text>
+        <text class="info-value">{{detail.entry_time || detail.created_at}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">创建时间</text>
+        <text class="info-value">{{detail.created_at}}</text>
+      </view>
+      <view class="info-item" wx:if="{{detail.updated_at}}">
+        <text class="info-label">更新时间</text>
+        <text class="info-value">{{detail.updated_at}}</text>
+      </view>
+    </view>
+
+    <!-- 状态信息 -->
+    <view class="section">
+      <view class="section-title">状态信息</view>
+      <view class="info-item">
+        <text class="info-label">状态</text>
+        <text class="info-value status-{{detail.status}}">
+          {{detail.status === 'draft' ? '草稿' : detail.status === 'pending' ? '待审核' : '已通过'}}
+        </text>
+      </view>
+      <view class="info-item" wx:if="{{detail.registered_by_name}}">
+        <text class="info-label">登记人</text>
+        <text class="info-value">{{detail.registered_by_name}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+

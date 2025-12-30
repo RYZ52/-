@@ -1,0 +1,129 @@
+<navigation-bar title="库存查询" showBack="{{true}}"></navigation-bar>
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-box">
+      <view class="search-input-wrapper">
+        <text class="search-icon">🔍</text>
+        <input class="search-input" 
+               placeholder="输入物资名称/规格" 
+               value="{{keyword}}" 
+               bindinput="onSearchInput"
+               confirm-type="search"
+               bindconfirm="onSearch" />
+      </view>
+      <view class="search-btn" bindtap="onSearch" wx:if="{{keyword && keyword.trim()}}">
+        <text>搜索</text>
+      </view>
+      <view class="filter-btn" bindtap="showFilter">
+        <text>⚙️</text>
+      </view>
+    </view>
+    <!-- 筛选标签 -->
+    <view class="filter-tags">
+      <view class="filter-tag {{activeFilter === 'all' ? 'active' : ''}}" 
+            bindtap="setFilter" data-filter="all">
+        <text>全部物资</text>
+      </view>
+      <view class="filter-tag {{activeFilter === 'low' ? 'active' : ''}}" 
+            bindtap="setFilter" data-filter="low">
+        <text>库存预警</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{!loading && list.length === 0 && keyword && keyword.trim()}}">
+    <text class="empty-text">未找到相关物资</text>
+    <text class="empty-tip">请尝试其他关键词</text>
+  </view>
+  <view class="empty" wx:if="{{!loading && list.length === 0 && (!keyword || !keyword.trim())}}">
+    <text class="empty-text">请输入关键词搜索</text>
+    <text class="empty-tip">支持搜索物资名称、规格等</text>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list" wx:if="{{!loading && list.length > 0}}">
+    <view class="item-card" wx:for="{{list}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="item-top">
+        <view class="item-name-section">
+          <text class="item-name">{{item.material_name || (item.material && item.material.name) || '未知物资'}}</text>
+          <text class="item-spec" wx:if="{{item.material && item.material.specification}}">
+            {{item.material.specification}}
+          </text>
+        </view>
+        <view class="status-right">
+          <view class="status-badge {{item.quantity <= (item.material && item.material.safety_stock || 0) ? 'low' : 'normal'}}">
+            <text>{{item.quantity <= (item.material && item.material.safety_stock || 0) ? '库存不足' : '库存充足'}}</text>
+          </view>
+          <text class="arrow">&gt;</text>
+        </view>
+      </view>
+      <view class="item-stats">
+        <view class="stat-item">
+          <text class="stat-label">数量</text>
+          <text class="stat-value">{{item.quantity}} {{(item.material && item.material.unit) || '件'}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">账面金额</text>
+          <text class="stat-value">¥{{item.amount || '0.00'}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">存放位置</text>
+          <text class="stat-value">{{item.warehouse_name || (item.warehouse && item.warehouse.name) || '未知'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 结果统计（放在列表底部，只显示数量） -->
+  <view class="result-footer" wx:if="{{!loading && list.length > 0}}">
+    <text class="result-count">共 <text class="count-num">{{list.length}}</text> 条结果</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 高级搜索弹窗 -->
+  <view class="filter-modal" wx:if="{{showFilterModal}}" bindtap="hideFilter">
+    <view class="filter-content" catchtap="stopPropagation">
+      <view class="filter-header">
+        <text class="filter-title">高级搜索</text>
+        <text class="filter-close" bindtap="hideFilter">✕</text>
+      </view>
+      <view class="filter-body">
+        <view class="filter-item">
+          <text class="filter-label">仓库</text>
+          <picker mode="selector" range="{{warehouses}}" range-key="name" value="{{filterWarehouseIndex}}" bindchange="onWarehouseChange">
+            <view class="filter-picker">
+              {{filterWarehouseIndex >= 0 ? warehouses[filterWarehouseIndex].name : '请选择仓库'}}
+            </view>
+          </picker>
+        </view>
+        <view class="filter-item">
+          <text class="filter-label">物资分类</text>
+          <picker mode="selector" range="{{categories}}" range-key="name" value="{{filterCategoryIndex}}" bindchange="onCategoryChange">
+            <view class="filter-picker">
+              {{filterCategoryIndex >= 0 ? categories[filterCategoryIndex].name : '请选择分类'}}
+            </view>
+          </picker>
+        </view>
+        <view class="filter-item">
+          <text class="filter-label">库存状态</text>
+          <picker mode="selector" range="{{stockStatusOptions}}" value="{{filterStockStatus}}" bindchange="onStockStatusChange">
+            <view class="filter-picker">
+              {{stockStatusOptions[filterStockStatus]}}
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="filter-footer">
+        <button class="filter-reset" bindtap="resetFilter">重置</button>
+        <button class="filter-confirm" bindtap="applyFilter">确定</button>
+      </view>
+    </view>
+  </view>
+</view>
+

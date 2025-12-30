@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仓库登记 · 物资出库</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-omM1m9P0hJv3Qg8i0qPfFY6g6gW6yxJ7XJzBkYOPxfN3C4kbTzV8oPZ0wWk8WAoyJFgbc5oTYEe1wdZ5seEW0g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#007AFF'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+      background: #f2f6fb;
+    }
+
+    .device-shadow {
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.16);
+    }
+
+    .pressable:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6">
+  <div class="w-[393px] h-[852px] bg-white rounded-[28px] device-shadow overflow-hidden border border-gray-200">
+    <div class="bg-white sticky top-0 z-10">
+      <div class="h-6 px-4 flex items-center justify-between text-[12px] text-gray-700">
+        <span>9:41</span>
+        <div class="flex items-center space-x-1 text-gray-500">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-three-quarters"></i>
+        </div>
+      </div>
+      <div class="px-6 py-4 flex items-center space-x-3 border-b border-gray-100">
+        <button class="pressable text-gray-500 text-lg">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div>
+          <p class="text-xs text-gray-400">出库管理</p>
+          <h1 class="text-xl font-semibold text-gray-900">物资出库登记</h1>
+        </div>
+        <span class="ml-auto text-xs text-brand bg-brand/10 px-3 py-1 rounded-full">单号：CK20251127008</span>
+      </div>
+    </div>
+
+    <div class="h-full overflow-y-auto px-6 pb-6">
+      <div class="mt-4 bg-brand/5 border border-brand/10 rounded-2xl p-4 flex items-center justify-between text-sm">
+        <div>
+          <p class="text-gray-900 font-semibold">批量选择物资</p>
+          <p class="text-gray-500 mt-1">可从待出库清单中批量选择</p>
+        </div>
+        <button id="batchSelector"
+          class="pressable px-4 py-2 rounded-full bg-white border border-brand/20 text-brand font-medium">选择</button>
+      </div>
+
+      <form class="space-y-5 mt-6">
+        <div>
+          <label class="text-sm text-gray-500">关联入库记录</label>
+          <div class="mt-2 bg-gray-50 rounded-2xl px-4 py-3 flex items-center justify-between text-sm text-gray-800">
+            <div class="flex items-center space-x-3">
+              <span class="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
+                <i class="fa-solid fa-box-open"></i>
+              </span>
+              <div>
+                <p class="font-semibold">工业锂电池组 · 120 箱</p>
+                <p class="text-xs text-gray-500">入库时间：11-25 14:30</p>
+              </div>
+            </div>
+            <button type="button" class="text-brand text-xs">切换</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-gray-500">出库数量</label>
+            <div class="mt-2 bg-gray-50 rounded-2xl px-4 py-3 flex items-center">
+              <i class="fa-solid fa-arrow-up-1-9 text-brand mr-3"></i>
+              <input type="number" placeholder="请输入数量"
+                class="flex-1 bg-transparent outline-none text-gray-900 placeholder-gray-400" />
+            </div>
+          </div>
+          <div>
+            <label class="text-sm text-gray-500">领取单位</label>
+            <div class="mt-2 bg-gray-50 rounded-2xl px-4 py-3 flex items-center">
+              <i class="fa-solid fa-users-between-lines text-brand mr-3"></i>
+              <input type="text" placeholder="设备工程三部"
+                class="flex-1 bg-transparent outline-none text-gray-900 placeholder-gray-400" />
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-gray-500">领取人</label>
+            <div class="mt-2 bg-gray-50 rounded-2xl px-4 py-3 flex items-center">
+              <i class="fa-solid fa-user text-brand mr-3"></i>
+              <input type="text" placeholder="张伟"
+                class="flex-1 bg-transparent outline-none text-gray-900 placeholder-gray-400" />
+            </div>
+          </div>
+          <div>
+            <label class="text-sm text-gray-500">用途</label>
+            <div class="mt-2 bg-gray-50 rounded-2xl px-4 py-3 flex items-center">
+              <i class="fa-solid fa-clipboard text-brand mr-3"></i>
+              <input type="text" placeholder="项目备援"
+                class="flex-1 bg-transparent outline-none text-gray-900 placeholder-gray-400" />
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="text-sm text-gray-500">出库时间</label>
+          <div class="mt-2 bg-gray-50 rounded-2xl px-4 py-3 flex items-center">
+            <i class="fa-regular fa-clock text-brand mr-3"></i>
+            <input type="datetime-local" value="2025-11-27T15:00"
+              class="flex-1 bg-transparent outline-none text-gray-900 placeholder-gray-400" />
+          </div>
+        </div>
+        <div>
+          <label class="text-sm text-gray-500">备注</label>
+          <textarea rows="3" placeholder="填写额外说明，如领用条件、特殊要求等"
+            class="mt-2 w-full bg-gray-50 rounded-2xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none focus:ring-2 focus:ring-brand"></textarea>
+        </div>
+        <div>
+          <label class="text-sm text-gray-500">出库凭证</label>
+          <div class="mt-2 flex space-x-3 text-sm" id="voucherList">
+            <button type="button"
+              class="pressable w-20 h-20 rounded-2xl border border-dashed border-gray-200 flex flex-col items-center justify-center text-gray-400">
+              <i class="fa-solid fa-plus mb-1"></i>
+              <span>上传</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="mt-8 flex space-x-3">
+        <button
+          class="pressable flex-1 py-4 rounded-2xl border border-gray-200 text-gray-600 font-semibold">草稿</button>
+        <button
+          class="pressable flex-1 py-4 rounded-2xl bg-brand text-white text-base font-semibold shadow-lg shadow-brand/30">提交出库</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fakeItems = [
+      { name: '工业锂电池组 · 120 箱', time: '11-25 14:30' },
+      { name: '绝缘手套 · 80 双', time: '11-24 09:15' },
+      { name: '工程照明灯 · 44 套', time: '11-23 16:20' }
+    ];
+    document.getElementById('batchSelector').addEventListener('click', () => {
+      const choice = fakeItems[Math.floor(Math.random() * fakeItems.length)];
+      const node = document.querySelector('[data-selected]');
+      if (node) node.innerHTML = `
+        <div class="flex items-center space-x-3">
+          <span class="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
+            <i class="fa-solid fa-box-open"></i>
+          </span>
+          <div>
+            <p class="font-semibold">${choice.name}</p>
+            <p class="text-xs text-gray-500">入库时间：${choice.time}</p>
+          </div>
+        </div>
+        <button type="button" class="text-brand text-xs">切换</button>`;
+    });
+    document.querySelector('[data-selected]')?.setAttribute('data-selected', 'true');
+
+    document.querySelector('#voucherList').addEventListener('click', () => {
+      const node = document.createElement('div');
+      node.className = 'w-20 h-20 rounded-2xl bg-brand/10 text-brand flex items-center justify-center relative';
+      node.innerHTML = `<i class="fa-regular fa-file-lines text-lg"></i>`;
+      document.querySelector('#voucherList').appendChild(node);
+    }, { once: true });
+  </script>
+</body>
+
+</html>
+
